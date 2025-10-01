@@ -1,0 +1,32 @@
+version: '3.8'
+ # 1. PHP Application Service
+services:
+  app:
+    build: .                
+    container_name: srms_app
+    ports:
+      - "80:80"             
+    volumes:
+      - ./html:/var/www/html 
+    depends_on:
+      - db                  
+    environment:
+      MYSQL_HOST: db
+
+
+
+  # 2. MySQL Database Service
+  db:
+    image: mysql:8.0          
+    container_name: srms_db
+    environment:
+      
+      MYSQL_ROOT_PASSWORD: rootpassword 
+      MYSQL_DATABASE: srms_db
+  
+    volumes:
+      - db_data:/var/lib/mysql
+
+# Define the persistent volume
+volumes:
+  db_data:

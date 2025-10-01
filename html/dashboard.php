@@ -25,7 +25,6 @@ $result = $conn->query("SELECT * FROM students ORDER BY roll_number");
             <td><?php echo htmlspecialchars($row['name']); ?></td>
             <td><?php echo htmlspecialchars($row['course']); ?></td>
             <td>
-                <a href="edit.php?id=<?php echo $row['id']; ?>">Edit</a> |
                 <a href="delete.php?id=<?php echo $row['id']; ?>" onclick="return confirm('Delete?');">Delete</a>
             </td>
         </tr>
